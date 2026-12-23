@@ -150,15 +150,18 @@ export function evaluateListing(
     );
   }
 
-  if (
-    filters.minYearBuilt !== null &&
-    (listing.yearBuilt === null || listing.yearBuilt < filters.minYearBuilt)
-  ) {
-    rejectionReasons.push(
-      listing.yearBuilt === null
-        ? `Year built unknown (minimum ${filters.minYearBuilt})`
-        : `Year built ${listing.yearBuilt} is before minimum ${filters.minYearBuilt}`,
-    );
+  if (filters.minYearBuilt !== null) {
+    if (listing.yearBuilt === null) {
+      if (!listing.isNewConstruction) {
+        rejectionReasons.push(
+          `Year built unknown (minimum ${filters.minYearBuilt})`,
+        );
+      }
+    } else if (listing.yearBuilt < filters.minYearBuilt) {
+      rejectionReasons.push(
+        `Year built ${listing.yearBuilt} is before minimum ${filters.minYearBuilt}`,
+      );
+    }
   }
 
   if (

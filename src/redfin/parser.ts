@@ -230,6 +230,9 @@ export function parseRedfinCsv(csvText: string, regionId: string): PropertyListi
     }
 
     const propertyType = rawPropertyType || "Single Family Residential";
+    const saleType = getColumn(row, headerIndex, ["SALE TYPE"]);
+    const isNewConstruction =
+      /new construction/i.test(saleType) || /\bplan$/i.test(address);
     const city = getColumn(row, headerIndex, ["CITY"]);
     const state = getColumn(row, headerIndex, ["STATE OR PROVINCE", "STATE"]);
     const zip = getColumn(row, headerIndex, ["ZIP OR POSTAL CODE", "ZIP"]);
@@ -260,6 +263,7 @@ export function parseRedfinCsv(csvText: string, regionId: string): PropertyListi
       zillowUrl: buildZillowUrl(address, city, state, zip),
       propertyType,
       status: getColumn(row, headerIndex, ["STATUS"]) || "Active",
+      isNewConstruction,
       latitude: parseNumber(getColumn(row, headerIndex, ["LATITUDE"])),
       longitude: parseNumber(getColumn(row, headerIndex, ["LONGITUDE"])),
       daysOnMarket: parseInteger(getColumn(row, headerIndex, ["DAYS ON MARKET"])),

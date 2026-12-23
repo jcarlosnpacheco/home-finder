@@ -25,9 +25,29 @@
       "enabled": true
     },
     {
+      "id": "cagan-crossings-192",
+      "name": "Cagan Crossings / US-192 (Clermont Sul)",
+      "poly": "28.345 -81.730,28.345 -81.640,28.440 -81.640,28.440 -81.730,28.345 -81.730",
+      "state": "FL",
+      "county": "Lake",
+      "estimatedTaxRate": 0.0112,
+      "estimatedInsuranceAnnual": 2450,
+      "enabled": true
+    },
+    {
       "id": "horizon-west",
       "name": "Horizon West / Winter Garden (34787)",
       "poly": "28.430 -81.660,28.430 -81.555,28.535 -81.555,28.535 -81.660,28.430 -81.660",
+      "state": "FL",
+      "county": "Orange",
+      "estimatedTaxRate": 0.0124,
+      "estimatedInsuranceAnnual": 2700,
+      "enabled": true
+    },
+    {
+      "id": "oakland-wg-north",
+      "name": "Oakland / Winter Garden Norte (34787)",
+      "poly": "28.535 -81.660,28.535 -81.555,28.595 -81.555,28.595 -81.660,28.535 -81.660",
       "state": "FL",
       "county": "Orange",
       "estimatedTaxRate": 0.0124,
