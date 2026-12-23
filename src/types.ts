@@ -55,6 +55,7 @@ export interface PropertyListing {
   zillowUrl: string;
   propertyType: string;
   status: string;
+  isNewConstruction?: boolean;
   latitude: number | null;
   longitude: number | null;
   daysOnMarket: number | null;

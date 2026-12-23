@@ -297,6 +297,58 @@ describe("Mortgage Calculator", () => {
     expect(flexible.estimateCurrent.interestRate).toBe(5.25);
     expect(flexible.estimateCurrent.totalMonthlyPayment).toBeLessThanOrEqual(3400);
   });
+
+  it("allows New Construction listings with null yearBuilt under minYearBuilt filter", () => {
+    const region = {
+      id: "clermont-south",
+      name: "Clermont Sul",
+      poly: "28.44 -81.79,28.44 -81.66,28.535 -81.66,28.535 -81.79,28.44 -81.79",
+      state: "FL",
+      county: "Lake",
+      estimatedTaxRate: 0.0112,
+      estimatedInsuranceAnnual: 2450,
+      enabled: true,
+    };
+    const newPlan = {
+      id: "plan-1",
+      redfinId: "plan-1",
+      mlsId: "MLS-PLAN",
+      regionId: "clermont-south",
+      address: "Contour Plan",
+      city: "Clermont",
+      state: "FL",
+      zip: "34714",
+      price: 404990,
+      beds: 3,
+      baths: 2,
+      sqft: 1500,
+      yearBuilt: null,
+      hoaMonthly: 0,
+      redfinUrl: "https://www.redfin.com/FL/Clermont/Clermont/Contour/home/123",
+      zillowUrl: "https://www.zillow.com/homes/Contour-Plan-Clermont-FL-34714_rb/",
+      propertyType: "Single Family Residential",
+      status: "Active",
+      isNewConstruction: true,
+      latitude: 28.45,
+      longitude: -81.7,
+      daysOnMarket: 10,
+    };
+    const filters = {
+      maxMonthlyPayment: 3400,
+      interestRate: 5.25,
+      loanType: "fha" as const,
+      maxHoa: null,
+      minYearBuilt: 2020,
+      minBeds: null,
+      paused: false,
+      updatedAt: new Date().toISOString(),
+    };
+
+    expect(evaluateListing(newPlan, region, filters).matches).toBe(true);
+    expect(
+      evaluateListing({ ...newPlan, isNewConstruction: false }, region, filters).matches,
+    ).toBe(false);
+  });
 });
 
 describe("Listing Evaluation & Filtering Rules", () => {
