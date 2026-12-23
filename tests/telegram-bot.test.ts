@@ -213,9 +213,26 @@ describe("Telegram Bot Commands, Inline Callbacks, and Alerts", () => {
       expect(repo.getFilters().maxMonthlyPayment).toBe(2800);
 
       await controller.bot.handleUpdate(
+        makeCallbackUpdate(101, chatId, msgId, "filter:max_monthly:3800"),
+      );
+      expect(repo.getFilters().maxMonthlyPayment).toBe(3800);
+
+      await controller.bot.handleUpdate(
         makeCallbackUpdate(11, chatId, msgId, "filter:rate:6.75"),
       );
       expect(repo.getFilters().interestRate).toBe(6.75);
+
+      await controller.bot.handleUpdate(
+        makeCallbackUpdate(111, chatId, msgId, "filter:rate:null"),
+      );
+      expect(repo.getFilters().interestRate).toBeNull();
+
+      await controller.bot.handleUpdate(
+        makeCallbackUpdate(112, chatId, msgId, "menu:start"),
+      );
+      await controller.bot.handleUpdate(
+        makeCallbackUpdate(113, chatId, msgId, "menu:filtros"),
+      );
 
       await controller.bot.handleUpdate(
         makeCallbackUpdate(12, chatId, msgId, "filter:loan:conventional"),
@@ -261,7 +278,7 @@ describe("Telegram Bot Commands, Inline Callbacks, and Alerts", () => {
       expect(String(searchCalls[1]?.payload.text)).toContain("Busca concluída:");
 
       const editCalls = calls.filter((c) => c.method === "editMessageText");
-      expect(editCalls).toHaveLength(8);
+      expect(editCalls).toHaveLength(12);
     } finally {
       db.close();
     }

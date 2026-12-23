@@ -11,6 +11,7 @@ import type { LoanType, RegionConfig } from "../types.js";
 import {
   buildFiltersKeyboard,
   buildListingAlertKeyboard,
+  buildMainMenuKeyboard,
   buildRegionsKeyboard,
   escapeHtml,
   formatFiltersText,
@@ -18,6 +19,14 @@ import {
   formatRegionsText,
   formatStatusText,
 } from "./formatter.js";
+
+export const TELEGRAM_BOT_COMMANDS = [
+  { command: "start", description: "Menu principal e atalhos" },
+  { command: "filtros", description: "Ajustar teto mensal, taxa, HOA e ano" },
+  { command: "regioes", description: "Ativar ou desativar regiões" },
+  { command: "buscar", description: "Executar busca manual agora" },
+  { command: "status", description: "Ver status do monitor" },
+];
 
 export interface TelegramBotDeps {
   token: string;
@@ -120,8 +129,8 @@ export function createTelegramBot(
     };
   };
 
-  bot.command("start", async (ctx) => {
-    const text = [
+  const renderStartView = () => ({
+    text: [
       "🏡 <b>Home Finder Bot</b>",
       "",
       "Monitoramento automático de imóveis no Redfin com cálculo completo de PITI + HOA.",
@@ -131,9 +140,35 @@ export function createTelegramBot(
       "• /regioes — Ativar ou desativar regiões monitoradas",
       "• /buscar — Executar busca manual agora",
       "• /status — Ver status do monitor, janela e contadores",
-    ].join("\n");
+    ].join("\n"),
+    replyMarkup: buildMainMenuKeyboard(),
+  });
 
-    await ctx.reply(text, { parse_mode: "HTML" });
+  const renderStatusView = () => {
+    const filters = repo.getFilters();
+    const status = repo.getStatus();
+    const enabledMap = repo.getRegionEnabledMap();
+    const trackedListings = repo.countListings();
+
+    return {
+      text: formatStatusText({
+        filters,
+        status,
+        regions,
+        enabledMap,
+        trackedListings,
+        config,
+      }),
+      replyMarkup: buildMainMenuKeyboard(),
+    };
+  };
+
+  bot.command(["start", "menu"], async (ctx) => {
+    const { text, replyMarkup } = renderStartView();
+    await ctx.reply(text, {
+      parse_mode: "HTML",
+      reply_markup: replyMarkup,
+    });
   });
 
   bot.command("filtros", async (ctx) => {
@@ -153,21 +188,35 @@ export function createTelegramBot(
   });
 
   bot.command("status", async (ctx) => {
-    const filters = repo.getFilters();
-    const status = repo.getStatus();
-    const enabledMap = repo.getRegionEnabledMap();
-    const trackedListings = repo.countListings();
-
-    const text = formatStatusText({
-      filters,
-      status,
-      regions,
-      enabledMap,
-      trackedListings,
-      config,
+    const { text, replyMarkup } = renderStatusView();
+    await ctx.reply(text, {
+      parse_mode: "HTML",
+      reply_markup: replyMarkup,
     });
+  });
 
-    await ctx.reply(text, { parse_mode: "HTML" });
+  bot.callbackQuery("menu:start", async (ctx) => {
+    const { text, replyMarkup } = renderStartView();
+    await safeEditMessage(ctx, text, replyMarkup);
+    await ctx.answerCallbackQuery();
+  });
+
+  bot.callbackQuery("menu:filtros", async (ctx) => {
+    const { text, replyMarkup } = renderFiltersView();
+    await safeEditMessage(ctx, text, replyMarkup);
+    await ctx.answerCallbackQuery();
+  });
+
+  bot.callbackQuery("menu:regioes", async (ctx) => {
+    const { text, replyMarkup } = renderRegionsView();
+    await safeEditMessage(ctx, text, replyMarkup);
+    await ctx.answerCallbackQuery();
+  });
+
+  bot.callbackQuery("menu:status", async (ctx) => {
+    const { text, replyMarkup } = renderStatusView();
+    await safeEditMessage(ctx, text, replyMarkup);
+    await ctx.answerCallbackQuery();
   });
 
   bot.command("buscar", async (ctx) => {
