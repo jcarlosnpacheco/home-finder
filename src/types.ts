@@ -62,7 +62,7 @@ export interface PropertyListing {
 
 export interface UserFilters {
   maxMonthlyPayment: number;
-  interestRate: number;
+  interestRate: number | null;
   loanType: LoanType;
   maxHoa: number | null;
   minYearBuilt: number | null;
@@ -73,7 +73,7 @@ export interface UserFilters {
 
 export interface UpdateFiltersInput {
   maxMonthlyPayment?: number;
-  interestRate?: number;
+  interestRate?: number | null;
   loanType?: LoanType;
   maxHoa?: number | null;
   minYearBuilt?: number | null;

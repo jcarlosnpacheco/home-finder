@@ -15,6 +15,36 @@
       "enabled": true
     },
     {
+      "id": "clermont-south",
+      "name": "Clermont Sul (Parkside Trails / Wellness Way)",
+      "poly": "28.440 -81.790,28.440 -81.660,28.535 -81.660,28.535 -81.790,28.440 -81.790",
+      "state": "FL",
+      "county": "Lake",
+      "estimatedTaxRate": 0.0112,
+      "estimatedInsuranceAnnual": 2450,
+      "enabled": true
+    },
+    {
+      "id": "horizon-west",
+      "name": "Horizon West / Winter Garden (34787)",
+      "poly": "28.430 -81.660,28.430 -81.555,28.535 -81.555,28.535 -81.660,28.430 -81.660",
+      "state": "FL",
+      "county": "Orange",
+      "estimatedTaxRate": 0.0124,
+      "estimatedInsuranceAnnual": 2700,
+      "enabled": true
+    },
+    {
+      "id": "lake-nona",
+      "name": "Lake Nona (32827 / 32832)",
+      "poly": "28.355 -81.305,28.355 -81.190,28.445 -81.190,28.445 -81.305,28.355 -81.305",
+      "state": "FL",
+      "county": "Orange",
+      "estimatedTaxRate": 0.0124,
+      "estimatedInsuranceAnnual": 2700,
+      "enabled": true
+    },
+    {
       "id": "ocoee",
       "name": "Ocoee (34761)",
       "poly": "28.545 -81.595,28.545 -81.495,28.615 -81.495,28.615 -81.595,28.545 -81.595",

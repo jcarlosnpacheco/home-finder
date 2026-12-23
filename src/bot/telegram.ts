@@ -188,13 +188,17 @@ export function createTelegramBot(
     });
   });
 
-  bot.callbackQuery(/^filter:rate:(\d+(?:\.\d+)?)$/, async (ctx) => {
-    const rate = Number(ctx.match[1]);
+  bot.callbackQuery(/^filter:rate:(\d+(?:\.\d+)?|null)$/, async (ctx) => {
+    const raw = ctx.match[1];
+    const rate = raw === "null" ? null : Number(raw);
     repo.updateFilters({ interestRate: rate });
     const { text, replyMarkup } = renderFiltersView();
     await safeEditMessage(ctx, text, replyMarkup);
     await ctx.answerCallbackQuery({
-      text: `Taxa atualizada para ${rate.toFixed(2)}%`,
+      text:
+        rate === null
+          ? "Taxa: Qualquer (base 5.25%)"
+          : `Taxa atualizada para ${rate.toFixed(2)}%`,
     });
   });
 
