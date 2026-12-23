@@ -32,11 +32,13 @@ describe("Regions Config", () => {
   it("loads the configured Orlando regions from /workspace/config/regions.json", () => {
     const loaded = loadRegionsConfig(path.resolve("/workspace/config/regions.json"));
 
-    expect(loaded.regions).toHaveLength(7);
+    expect(loaded.regions).toHaveLength(9);
     expect(loaded.regions.map((r) => r.id)).toEqual([
       "clermont-minneola",
       "clermont-south",
+      "cagan-crossings-192",
       "horizon-west",
+      "oakland-wg-north",
       "lake-nona",
       "ocoee",
       "apopka-north",

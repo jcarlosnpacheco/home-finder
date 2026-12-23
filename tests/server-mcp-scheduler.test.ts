@@ -52,8 +52,8 @@ describe("HTTP Health & MCP Server", () => {
         status: "ok",
         botPaused: false,
         consecutiveBlocks: 0,
-        regionsEnabled: 7,
-        totalRegions: 7,
+        regionsEnabled: 9,
+        totalRegions: 9,
         trackedListings: 0,
       });
       expect(typeof res.body.timestamp).toBe("string");
@@ -141,7 +141,7 @@ describe("HTTP Health & MCP Server", () => {
       expect(getFiltersRes.body.result.structuredContent.filters.maxMonthlyPayment).toBe(
         3200,
       );
-      expect(getFiltersRes.body.result.structuredContent.regions).toHaveLength(7);
+      expect(getFiltersRes.body.result.structuredContent.regions).toHaveLength(9);
 
       // 2) update_filters
       const updateFiltersRes = await request(app)
@@ -304,7 +304,7 @@ describe("Scheduler Poll Window & MonitorService", () => {
         now: new Date("2026-01-15T12:59:00Z"),
       });
       expect(manualRes.skipped).toBe(false);
-      expect(manualRes.regionsPolled).toBe(7);
+      expect(manualRes.regionsPolled).toBe(9);
       expect(manualRes.listingsFetched).toBe(12);
     } finally {
       db.close();
@@ -374,7 +374,7 @@ describe("Scheduler Poll Window & MonitorService", () => {
       shouldBlock = false;
       const success = await monitor.runOnce({ now: insideWindow });
       expect(success.blocked).toBe(false);
-      expect(success.regionsPolled).toBe(7);
+      expect(success.regionsPolled).toBe(9);
       expect(success.status.consecutiveBlocks).toBe(0);
       expect(success.status.blockAlertSent).toBe(false);
       expect(success.status.lastError).toBeNull();
