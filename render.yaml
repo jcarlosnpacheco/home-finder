@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: home-finder
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: DB_PATH
+        value: ./data/bot.sqlite
+      - key: POLL_INTERVAL_MINUTES
+        value: "45"
+      - key: TIMEZONE
+        value: America/New_York
+      - key: MCP_AUTH_TOKEN
+        generateValue: true
+    # Para persistir o SQLite entre deploys no plano Starter+ (plan: starter):
+    # 1. Altere `plan: free` para `plan: starter`
+    # 2. Altere `DB_PATH` acima para `/data/bot.sqlite`
+    # 3. Descomente o bloco `disk` abaixo:
+    # disk:
+    #   name: home-finder-data
+    #   mountPath: /data
+    #   sizeGB: 1
