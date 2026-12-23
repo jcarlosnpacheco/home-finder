@@ -16,11 +16,11 @@ export function openDatabase(dbPath: string): Database.Database {
   db.pragma("foreign_keys = ON");
 
   db.exec(`
-    CREATE TABLE IF NOT EXISTS filters (
-      id INTEGER PRIMARY KEY CHECK (id = 1),
-      max_monthly_payment REAL NOT NULL,
-      interest_rate REAL NOT NULL,
-      loan_type TEXT NOT NULL,
+      CREATE TABLE IF NOT EXISTS filters (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        max_monthly_payment REAL NOT NULL,
+        interest_rate REAL,
+        loan_type TEXT NOT NULL,
       max_hoa REAL,
       min_year_built INTEGER,
       min_beds INTEGER,

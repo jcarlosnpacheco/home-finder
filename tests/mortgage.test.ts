@@ -235,6 +235,68 @@ describe("Mortgage Calculator", () => {
     expect(formatUsd(3231.69, 2)).toBe("$3,231.69");
     expect(formatUsd(-0)).toBe("$0");
   });
+
+  it("uses 5.25% floor when interestRate is null (flexible rate filter)", () => {
+    const baseRegion = {
+      id: "clermont-south",
+      name: "Clermont Sul",
+      poly: "28.44 -81.79,28.44 -81.66,28.535 -81.66,28.535 -81.79,28.44 -81.79",
+      state: "FL",
+      county: "Lake",
+      estimatedTaxRate: 0.0112,
+      estimatedInsuranceAnnual: 2450,
+      enabled: true,
+    };
+    const listing = {
+      id: "flex-1",
+      redfinId: "flex-1",
+      mlsId: "MLS-1",
+      regionId: "clermont-south",
+      address: "6894 Creek Falls Aly",
+      city: "Clermont",
+      state: "FL",
+      zip: "34714",
+      price: 460690,
+      beds: 3,
+      baths: 2,
+      sqft: 1715,
+      yearBuilt: 2026,
+      hoaMonthly: 0,
+      redfinUrl: "https://www.redfin.com/FL/Clermont/6894-Creek-Falls-Aly-34711/home/207448638",
+      zillowUrl: "https://www.zillow.com/homes/6894-Creek-Falls-Aly-Clermont-FL-34714_rb/",
+      propertyType: "Single Family Residential",
+      status: "Active",
+      latitude: 28.447,
+      longitude: -81.698,
+      daysOnMarket: 1,
+    };
+
+    const strict60 = evaluateListing(listing, baseRegion, {
+      maxMonthlyPayment: 3400,
+      interestRate: 6.0,
+      loanType: "fha",
+      maxHoa: null,
+      minYearBuilt: 2020,
+      minBeds: null,
+      paused: false,
+      updatedAt: new Date().toISOString(),
+    });
+    expect(strict60.matches).toBe(false);
+
+    const flexible = evaluateListing(listing, baseRegion, {
+      maxMonthlyPayment: 3400,
+      interestRate: null,
+      loanType: "fha",
+      maxHoa: null,
+      minYearBuilt: 2020,
+      minBeds: null,
+      paused: false,
+      updatedAt: new Date().toISOString(),
+    });
+    expect(flexible.matches).toBe(true);
+    expect(flexible.estimateCurrent.interestRate).toBe(5.25);
+    expect(flexible.estimateCurrent.totalMonthlyPayment).toBeLessThanOrEqual(3400);
+  });
 });
 
 describe("Listing Evaluation & Filtering Rules", () => {

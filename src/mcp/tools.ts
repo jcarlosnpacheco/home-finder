@@ -50,8 +50,8 @@ export const MCP_TOOLS: McpToolDefinition[] = [
           description: "Override max monthly payment (PITI + HOA) in USD.",
         },
         interestRate: {
-          type: "number",
-          description: "Override annual interest rate percentage (e.g. 6.0).",
+          type: ["number", "null"],
+          description: "Override annual interest rate percentage (e.g. 6.0), or null for flexible (5.25% floor).",
         },
         loanType: {
           type: "string",
@@ -100,8 +100,8 @@ export const MCP_TOOLS: McpToolDefinition[] = [
           description: "Maximum monthly payment (PITI + HOA) in USD.",
         },
         interestRate: {
-          type: "number",
-          description: "Simulated annual interest rate percentage.",
+          type: ["number", "null"],
+          description: "Simulated annual interest rate percentage, or null for flexible (5.25% floor).",
         },
         loanType: {
           type: "string",
@@ -180,7 +180,7 @@ const searchListingsArgsSchema = z
   .object({
     regionId: z.string().min(1).optional(),
     maxMonthlyPayment: z.number().positive().optional(),
-    interestRate: z.number().nonnegative().max(30).optional(),
+    interestRate: z.number().nonnegative().max(30).nullable().optional(),
     loanType: z.enum(["fha", "conventional"]).optional(),
     maxHoa: z.number().nonnegative().nullable().optional(),
     minYearBuilt: z.number().int().min(1800).max(2100).nullable().optional(),
@@ -194,7 +194,7 @@ const getFiltersArgsSchema = z.object({}).strict();
 const updateFiltersArgsSchema = z
   .object({
     maxMonthlyPayment: z.number().positive().optional(),
-    interestRate: z.number().nonnegative().max(30).optional(),
+    interestRate: z.number().nonnegative().max(30).nullable().optional(),
     loanType: z.enum(["fha", "conventional"]).optional(),
     maxHoa: z.number().nonnegative().nullable().optional(),
     minYearBuilt: z.number().int().min(1800).max(2100).nullable().optional(),
@@ -254,7 +254,10 @@ export async function executeMcpTool(
         ...baseFilters,
         maxMonthlyPayment:
           input.maxMonthlyPayment ?? baseFilters.maxMonthlyPayment,
-        interestRate: input.interestRate ?? baseFilters.interestRate,
+        interestRate:
+          input.interestRate !== undefined
+            ? input.interestRate
+            : baseFilters.interestRate,
         loanType: input.loanType ?? baseFilters.loanType,
         maxHoa: input.maxHoa !== undefined ? input.maxHoa : baseFilters.maxHoa,
         minYearBuilt:
@@ -379,7 +382,8 @@ export async function executeMcpTool(
         }
       }
 
-      const interestRate = input.interestRate ?? currentFilters.interestRate;
+      const interestRate =
+        input.interestRate ?? currentFilters.interestRate ?? 5.25;
       const loanType = input.loanType ?? currentFilters.loanType;
       const hoaMonthly = input.hoaMonthly ?? 0;
       const estimatedTaxRate =

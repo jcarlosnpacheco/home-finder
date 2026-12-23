@@ -131,7 +131,8 @@ export function evaluateListing(
       hoaMonthly: listing.hoaMonthly,
     });
 
-  const estimateCurrent = buildEstimate(filters.interestRate);
+  const effectiveRate = filters.interestRate ?? 5.25;
+  const estimateCurrent = buildEstimate(effectiveRate);
   const estimate525 = buildEstimate(5.25);
   const estimate675 = buildEstimate(6.75);
 

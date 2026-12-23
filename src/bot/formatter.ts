@@ -147,6 +147,10 @@ export function formatFiltersText(
     filters.minYearBuilt !== null ? `${filters.minYearBuilt}+` : "Qualquer";
   const bedsLabel =
     filters.minBeds !== null ? `${filters.minBeds}+` : "Qualquer";
+  const rateLabel =
+    filters.interestRate !== null
+      ? `${filters.interestRate.toFixed(2)}%`
+      : "Qualquer (base 5.25%)";
   const statusLabel = filters.paused ? "⏸️ Pausado" : "✅ Ativo";
 
   return [
@@ -154,7 +158,7 @@ export function formatFiltersText(
     "",
     `• <b>Status:</b> ${statusLabel}`,
     `• <b>Teto mensal (PITI + HOA):</b> ${formatUsd(filters.maxMonthlyPayment)}`,
-    `• <b>Taxa simulada:</b> ${filters.interestRate.toFixed(2)}%`,
+    `• <b>Taxa simulada:</b> ${escapeHtml(rateLabel)}`,
     `• <b>Empréstimo:</b> ${escapeHtml(loanLabel)}`,
     `• <b>HOA máximo:</b> ${escapeHtml(hoaLabel)}`,
     `• <b>Ano mínimo:</b> ${escapeHtml(yearLabel)}`,
@@ -186,12 +190,17 @@ export function buildFiltersKeyboard(filters: UserFilters): InlineKeyboard {
   for (const rate of rateOptions) {
     kb.text(
       markOption(
-        Math.abs(filters.interestRate - rate) < 0.005,
+        filters.interestRate !== null &&
+          Math.abs(filters.interestRate - rate) < 0.005,
         `${rate.toFixed(2)}%`
       ),
       `filter:rate:${rate.toFixed(2)}`
     );
   }
+  kb.text(
+    markOption(filters.interestRate === null, "Qualquer"),
+    "filter:rate:null"
+  );
   kb.row();
 
   kb.text(
@@ -293,6 +302,6 @@ export function formatStatusText(params: {
     `• <b>Bloqueios consecutivos:</b> ${status.consecutiveBlocks}`,
     `• <b>Último erro:</b> ${status.lastError ? escapeHtml(status.lastError) : "Nenhum"}`,
     "",
-    `• <b>Teto mensal:</b> ${formatUsd(filters.maxMonthlyPayment)} (${filters.loanType.toUpperCase()} @ ${filters.interestRate.toFixed(2)}%)`,
+    `• <b>Teto mensal:</b> ${formatUsd(filters.maxMonthlyPayment)} (${filters.loanType.toUpperCase()} @ ${filters.interestRate !== null ? `${filters.interestRate.toFixed(2)}%` : "Qualquer/5.25%"})`,
   ].join("\n");
 }
