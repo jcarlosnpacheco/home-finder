@@ -1,0 +1,48 @@
+{
+  "defaults": {
+    "estimatedTaxRate": 0.012,
+    "estimatedInsuranceAnnual": 2600
+  },
+  "regions": [
+    {
+      "id": "clermont-minneola",
+      "name": "Clermont Norte / Minneola (SR 50 / US-27 / Turnpike)",
+      "poly": "28.535 -81.815,28.535 -81.690,28.620 -81.690,28.620 -81.815,28.535 -81.815",
+      "state": "FL",
+      "county": "Lake",
+      "estimatedTaxRate": 0.0112,
+      "estimatedInsuranceAnnual": 2450,
+      "enabled": true
+    },
+    {
+      "id": "ocoee",
+      "name": "Ocoee (34761)",
+      "poly": "28.545 -81.595,28.545 -81.495,28.615 -81.495,28.615 -81.595,28.545 -81.595",
+      "state": "FL",
+      "county": "Orange",
+      "estimatedTaxRate": 0.0124,
+      "estimatedInsuranceAnnual": 2700,
+      "enabled": true
+    },
+    {
+      "id": "apopka-north",
+      "name": "Apopka Norte (32712)",
+      "poly": "28.665 -81.585,28.665 -81.455,28.755 -81.455,28.755 -81.585,28.665 -81.585",
+      "state": "FL",
+      "county": "Orange",
+      "estimatedTaxRate": 0.0122,
+      "estimatedInsuranceAnnual": 2650,
+      "enabled": true
+    },
+    {
+      "id": "casselberry-ws",
+      "name": "Casselberry / Winter Springs",
+      "poly": "28.645 -81.355,28.645 -81.225,28.725 -81.225,28.725 -81.355,28.645 -81.355",
+      "state": "FL",
+      "county": "Seminole",
+      "estimatedTaxRate": 0.0115,
+      "estimatedInsuranceAnnual": 2550,
+      "enabled": true
+    }
+  ]
+}
