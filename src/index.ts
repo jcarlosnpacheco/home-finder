@@ -1,5 +1,6 @@
 import {
   createTelegramBot,
+  TELEGRAM_BOT_COMMANDS,
   type TelegramBotController,
 } from "./bot/telegram.js";
 import { loadAppConfig } from "./config/env.js";
@@ -83,6 +84,12 @@ async function main(): Promise<void> {
   );
 
   if (telegramController) {
+    void telegramController.bot.api
+      .setMyCommands(TELEGRAM_BOT_COMMANDS)
+      .catch((err) => {
+        console.warn("Failed to register Telegram bot commands menu:", err);
+      });
+
     void telegramController.bot
       .start({
         onStart: (botInfo) => {

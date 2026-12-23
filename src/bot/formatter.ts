@@ -171,15 +171,33 @@ function markOption(selected: boolean, label: string): string {
   return selected ? `✓ ${label}` : label;
 }
 
+export function buildMainMenuKeyboard(): InlineKeyboard {
+  return new InlineKeyboard()
+    .text("⚙️ Filtros", "menu:filtros")
+    .text("🗺️ Regiões", "menu:regioes")
+    .row()
+    .text("🔍 Buscar Agora", "bot:search_now")
+    .text("📡 Status", "menu:status");
+}
+
 export function buildFiltersKeyboard(filters: UserFilters): InlineKeyboard {
-  const maxMonthlyOptions = [2800, 3000, 3200, 3400];
+  const maxMonthlyRow1 = [2800, 3000, 3200, 3400];
+  const maxMonthlyRow2 = [3600, 3800, 4000];
   const rateOptions = [5.25, 6.0, 6.75];
   const hoaOptions: Array<number | null> = [150, 200, 250, null];
   const yearOptions: Array<number | null> = [2020, 2015, 2005, null];
 
   const kb = new InlineKeyboard();
 
-  for (const amount of maxMonthlyOptions) {
+  for (const amount of maxMonthlyRow1) {
+    kb.text(
+      markOption(filters.maxMonthlyPayment === amount, `$${amount}`),
+      `filter:max_monthly:${amount}`
+    );
+  }
+  kb.row();
+
+  for (const amount of maxMonthlyRow2) {
     kb.text(
       markOption(filters.maxMonthlyPayment === amount, `$${amount}`),
       `filter:max_monthly:${amount}`
@@ -238,6 +256,8 @@ export function buildFiltersKeyboard(filters: UserFilters): InlineKeyboard {
     "bot:toggle_pause"
   );
   kb.text("🔍 Buscar Agora", "bot:search_now");
+  kb.row();
+  kb.text("🏠 Menu Principal", "menu:start");
 
   return kb;
 }
@@ -268,6 +288,7 @@ export function buildRegionsKeyboard(
     const icon = enabled ? "✅" : "⬜";
     kb.text(`${icon} ${region.name}`, `region:toggle:${region.id}`).row();
   }
+  kb.text("🏠 Menu Principal", "menu:start");
   return kb;
 }
 
